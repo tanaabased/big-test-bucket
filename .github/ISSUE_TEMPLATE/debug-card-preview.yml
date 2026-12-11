@@ -1,0 +1,16 @@
+name: Debug card preview
+description: Preview a Tanaab debug card in the instructions above an empty answer field.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > ## 🔬 DEBUG REPORT
+        >
+        > **Observed** — the sample export contains two rows.
+        >
+        > **Expected** — the sample export contains three rows.
+  - type: textarea
+    id: feedback
+    attributes:
+      label: Rendering feedback
+      placeholder: Describe what you see, if you want to leave feedback.
