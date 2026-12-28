@@ -1,1 +1,1 @@
-Correct the pilot release date.
+Correct the release date for this pilot.
