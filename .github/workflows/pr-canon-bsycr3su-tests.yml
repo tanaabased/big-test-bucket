@@ -1,0 +1,49 @@
+name: Canon selection pilot bsycr3su
+run-name: "pilot ${{ github.event.action }} ${{ github.event.label.name }} @ ${{ github.event.pull_request.head.sha }}"
+on:
+  pull_request:
+    types: [opened, labeled, synchronize]
+permissions:
+  contents: read
+jobs:
+  discover:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    outputs:
+      files: ${{ steps.tests.outputs.files }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - id: tests
+        uses: tanaabased/actions/test-discovery@75f7aac03e82dba25d3e0aecb935bc1cbda04652
+        with:
+          patterns: pilot-bsycr3su/*/check.sh
+          prefix: 'pilot-bsycr3su:'
+          color: 'E8EFF5'
+      - name: verify the inventory and run the independent smoke check
+        env:
+          INVENTORY: ${{ steps.tests.outputs.inventory }}
+          FILES: ${{ steps.tests.outputs.files }}
+        run: |
+          jq -e 'length == 2' <<< "$INVENTORY"
+          echo "files=$FILES"
+          test -s pilot-bsycr3su/api/message
+          test -s pilot-bsycr3su/app/message
+  test:
+    name: "exercise ${{ matrix.file }}"
+    needs: discover
+    if: needs.discover.outputs.files != '[]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    strategy:
+      matrix:
+        file: ${{ fromJSON(needs.discover.outputs.files) }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: run the selected test
+        env:
+          FILE: ${{ matrix.file }}
+        run: bash "$FILE"
