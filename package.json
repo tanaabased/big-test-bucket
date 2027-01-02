@@ -1,0 +1,16 @@
+{
+  "name": "@tanaab/big-test-bucket",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint": "eslint .",
+    "format": "prettier . --write --ignore-unknown",
+    "format:check": "prettier . --check --ignore-unknown"
+  },
+  "devDependencies": {
+    "@tanaab/canon": "^1.2.0",
+    "eslint": "^10.0.0",
+    "prettier": "^3.5.0"
+  }
+}
